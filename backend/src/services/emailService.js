@@ -11,12 +11,39 @@ const isEnabled = Boolean(host && user && pass);
 
 // Create the transporter once and reuse it.
 const transporter = isEnabled
-  ? nodemailer.createTransport({ host, port, secure, auth: { user, pass } })
+  ? nodemailer.createTransport({ host, port, secure, auth: { user, pass }, connectionTimeout: 15000 })
   : null;
 
-if (!isEnabled) {
-  console.log('[email] SMTP is not configured: e-mail notifications are disabled.');
-}
+/** Turn an SMTP error into one clear log line with a hint on how to fix it. */
+const describeError = (err) => {
+  const code = `${err.code || 'ERROR'}${err.responseCode ? ` ${err.responseCode}` : ''}`;
+  let hint = '';
+  if (err.responseCode === 535 || err.code === 'EAUTH') {
+    hint = ' -> Login rejected. For Gmail, SMTP_PASS must be a 16-character App Password (https://myaccount.google.com/apppasswords), not your normal password.';
+  } else if (['ETIMEDOUT', 'ECONNREFUSED', 'ECONNECTION', 'ESOCKET'].includes(err.code)) {
+    hint = ' -> Cannot reach the SMTP server. Try SMTP_PORT=465 with SMTP_SECURE=true.';
+  }
+  return `[${code}] ${err.message.split('\n')[0]}${hint}`;
+};
+
+/**
+ * Called once at startup: logs clearly whether e-mail is enabled and whether
+ * the SMTP login actually works, so a wrong password is visible immediately.
+ */
+export const verifyEmailConfig = async () => {
+  if (!isEnabled) {
+    console.log('[email] DISABLED: SMTP_HOST, SMTP_USER or SMTP_PASS is empty in .env.');
+    return false;
+  }
+  try {
+    await transporter.verify();
+    console.log(`[email] ENABLED: logged in to ${host}:${port} as ${user}.`);
+    return true;
+  } catch (err) {
+    console.error(`[email] ENABLED but SMTP login FAILED for ${user} on ${host}:${port} ${describeError(err)}`);
+    return false;
+  }
+};
 
 /** Wrap content in a simple brown/beige branded layout. */
 const layout = (title, content) => `
@@ -45,11 +72,11 @@ export const sendEmail = async ({ to, subject, html }) => {
     return false;
   }
   try {
-    await transporter.sendMail({ from, to, subject, html });
-    console.log(`[email] Sent "${subject}" to ${to}`);
+    const info = await transporter.sendMail({ from, to, subject, html });
+    console.log(`[email] Sent "${subject}" to ${to} (${info.response})`);
     return true;
   } catch (err) {
-    console.error(`[email] Failed to send "${subject}" to ${to}:`, err.message);
+    console.error(`[email] FAILED "${subject}" to ${to} ${describeError(err)}`);
     return false;
   }
 };
