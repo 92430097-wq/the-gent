@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS order_items (
   id         SERIAL PRIMARY KEY,
   order_id   INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
   product_id INT REFERENCES products(id) ON DELETE SET NULL,
+  product_name VARCHAR(150) NOT NULL, -- snapshot, so history survives product deletion
   quantity   INT NOT NULL CHECK (quantity > 0),
   unit_price NUMERIC(10,2) NOT NULL CHECK (unit_price >= 0), -- price at time of purchase
   size       VARCHAR(20)
