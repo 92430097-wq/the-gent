@@ -11,6 +11,8 @@ import { query } from './db/pool.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 import authRoutes from './routes/authRoutes.js';
+import productRoutes from './routes/productRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
 
 const app = express();
 
@@ -51,6 +53,8 @@ app.get('/', (req, res) => {
 
 // ---------- API routes ----------
 app.use('/api/auth', authRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/categories', categoryRoutes);
 
 // ---------- Errors (must be last) ----------
 app.use(notFound);
