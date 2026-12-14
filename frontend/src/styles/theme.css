@@ -1,0 +1,692 @@
+/* =================================================================
+   Veva Styles - theme.css
+   One file that re-skins Bootstrap 5 with a dark brown + beige palette.
+   Bootstrap 5.3 reads most colours from CSS variables (--bs-*), so we
+   override those first, then fine-tune individual components.
+   ================================================================= */
+
+/* ---------- 1. Palette ---------- */
+:root {
+  --veva-brown: #2b1d14;        /* main dark brown */
+  --veva-brown-2: #3e2723;      /* secondary brown */
+  --veva-beige: #f5f0e6;        /* page background */
+  --veva-beige-2: #e8dcc4;      /* cards / sections */
+  --veva-tan: #c8a97e;          /* accent: hover, highlights */
+  --veva-tan-dark: #a8875a;
+  --veva-muted: #6d5c4f;        /* secondary text */
+
+  --veva-radius: 0.6rem;
+  --veva-shadow: 0 6px 20px rgba(43, 29, 20, 0.08);
+  --veva-shadow-lg: 0 14px 34px rgba(43, 29, 20, 0.16);
+
+  /* ---------- 2. Bootstrap variable overrides ---------- */
+  --bs-body-bg: var(--veva-beige);
+  --bs-body-color: var(--veva-brown);
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-heading-color: var(--veva-brown);
+  --bs-secondary-color: var(--veva-muted);
+  --bs-tertiary-bg: var(--veva-beige-2);
+  --bs-border-color: #d9cbb0;
+
+  --bs-primary: #2b1d14;
+  --bs-primary-rgb: 43, 29, 20;
+  --bs-secondary: #3e2723;
+  --bs-secondary-rgb: 62, 39, 35;
+  --bs-warning: #c8a97e;
+  --bs-warning-rgb: 200, 169, 126;
+  --bs-dark: #2b1d14;
+  --bs-dark-rgb: 43, 29, 20;
+  --bs-light: #f5f0e6;
+  --bs-light-rgb: 245, 240, 230;
+  /* Softer, earthy status colours that still read as success/danger/info */
+  --bs-success: #5b7a4a;
+  --bs-success-rgb: 91, 122, 74;
+  --bs-danger: #a3412e;
+  --bs-danger-rgb: 163, 65, 46;
+  --bs-info: #7a6a55;
+  --bs-info-rgb: 122, 106, 85;
+
+  --bs-link-color: var(--veva-brown-2);
+  --bs-link-color-rgb: 62, 39, 35;
+  --bs-link-hover-color: var(--veva-tan-dark);
+  --bs-link-hover-color-rgb: 168, 135, 90;
+  --bs-border-radius: var(--veva-radius);
+  --bs-focus-ring-color: rgba(200, 169, 126, 0.45);
+}
+
+/* ---------- 3. Typography ---------- */
+body {
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading,
+.navbar-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.text-muted,
+.text-secondary {
+  color: var(--veva-muted) !important;
+}
+
+.text-accent { color: var(--veva-tan) !important; }
+.bg-beige { background-color: var(--veva-beige-2) !important; }
+.bg-brown { background-color: var(--veva-brown) !important; color: var(--veva-beige); }
+
+.section-title {
+  position: relative;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 3px;
+  background: var(--veva-tan);
+  border-radius: 2px;
+}
+.text-center .section-title::after,
+.section-title.text-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+::selection { background: var(--veva-tan); color: var(--veva-brown); }
+
+/* ---------- 4. Navbar ---------- */
+.navbar-veva {
+  background-color: var(--veva-brown);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.navbar-veva .navbar-brand {
+  color: var(--veva-tan);
+  font-size: 1.55rem;
+}
+.navbar-veva .navbar-brand:hover { color: var(--veva-beige); }
+.navbar-veva .nav-link {
+  color: var(--veva-beige-2);
+  font-weight: 500;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.navbar-veva .nav-link:hover,
+.navbar-veva .nav-link.active {
+  color: var(--veva-tan);
+}
+/* Underline animation on desktop */
+@media (min-width: 992px) {
+  .navbar-veva .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.25rem;
+    height: 2px;
+    background: var(--veva-tan);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+  .navbar-veva .nav-link:hover::after,
+  .navbar-veva .nav-link.active::after {
+    transform: scaleX(1);
+  }
+}
+.navbar-veva .navbar-toggler {
+  border-color: var(--veva-tan);
+}
+.navbar-veva .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(200,169,126,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+.cart-badge {
+  position: absolute;
+  top: 0;
+  right: -0.35rem;
+  font-size: 0.65rem;
+  background: var(--veva-tan);
+  color: var(--veva-brown);
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: #fffdf8;
+  --bs-dropdown-border-color: var(--veva-beige-2);
+  --bs-dropdown-link-color: var(--veva-brown);
+  --bs-dropdown-link-hover-bg: var(--veva-beige-2);
+  --bs-dropdown-link-hover-color: var(--veva-brown);
+  --bs-dropdown-link-active-bg: var(--veva-tan);
+  --bs-dropdown-link-active-color: var(--veva-brown);
+  box-shadow: var(--veva-shadow);
+}
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  font-weight: 500;
+  border-radius: var(--veva-radius);
+  transition: all 0.2s ease;
+}
+.btn-primary,
+.btn-dark {
+  --bs-btn-bg: var(--veva-brown);
+  --bs-btn-border-color: var(--veva-brown);
+  --bs-btn-color: var(--veva-beige);
+  --bs-btn-hover-bg: var(--veva-tan);
+  --bs-btn-hover-border-color: var(--veva-tan);
+  --bs-btn-hover-color: var(--veva-brown);
+  --bs-btn-active-bg: var(--veva-tan-dark);
+  --bs-btn-active-border-color: var(--veva-tan-dark);
+  --bs-btn-active-color: var(--veva-brown);
+  --bs-btn-disabled-bg: var(--veva-brown-2);
+  --bs-btn-disabled-border-color: var(--veva-brown-2);
+  --bs-btn-disabled-color: var(--veva-beige-2);
+  --bs-btn-focus-shadow-rgb: 200, 169, 126;
+}
+.btn-secondary {
+  --bs-btn-bg: var(--veva-brown-2);
+  --bs-btn-border-color: var(--veva-brown-2);
+  --bs-btn-color: var(--veva-beige);
+  --bs-btn-hover-bg: var(--veva-tan);
+  --bs-btn-hover-border-color: var(--veva-tan);
+  --bs-btn-hover-color: var(--veva-brown);
+}
+.btn-accent,
+.btn-warning {
+  --bs-btn-bg: var(--veva-tan);
+  --bs-btn-border-color: var(--veva-tan);
+  --bs-btn-color: var(--veva-brown);
+  --bs-btn-hover-bg: var(--veva-beige);
+  --bs-btn-hover-border-color: var(--veva-beige);
+  --bs-btn-hover-color: var(--veva-brown);
+  --bs-btn-active-bg: var(--veva-beige-2);
+  --bs-btn-active-border-color: var(--veva-beige-2);
+  --bs-btn-active-color: var(--veva-brown);
+}
+.btn-outline-primary,
+.btn-outline-dark {
+  --bs-btn-color: var(--veva-brown);
+  --bs-btn-border-color: var(--veva-brown);
+  --bs-btn-hover-bg: var(--veva-brown);
+  --bs-btn-hover-border-color: var(--veva-brown);
+  --bs-btn-hover-color: var(--veva-tan);
+  --bs-btn-active-bg: var(--veva-brown-2);
+  --bs-btn-active-color: var(--veva-tan);
+}
+.btn-outline-light {
+  --bs-btn-color: var(--veva-beige);
+  --bs-btn-border-color: var(--veva-beige);
+  --bs-btn-hover-bg: var(--veva-tan);
+  --bs-btn-hover-border-color: var(--veva-tan);
+  --bs-btn-hover-color: var(--veva-brown);
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--bs-danger);
+  --bs-btn-border-color: var(--bs-danger);
+  --bs-btn-hover-bg: var(--bs-danger);
+  --bs-btn-hover-border-color: var(--bs-danger);
+}
+.btn-danger {
+  --bs-btn-bg: var(--bs-danger);
+  --bs-btn-border-color: var(--bs-danger);
+  --bs-btn-hover-bg: #872f1f;
+  --bs-btn-hover-border-color: #872f1f;
+}
+
+/* Size selector buttons on the product page */
+.btn-size {
+  min-width: 3rem;
+  border: 1px solid var(--veva-brown);
+  color: var(--veva-brown);
+  background: transparent;
+}
+.btn-size:hover { background: var(--veva-beige-2); }
+.btn-size.active {
+  background: var(--veva-brown);
+  color: var(--veva-tan);
+}
+
+/* ---------- 6. Cards ---------- */
+.card {
+  --bs-card-bg: #fffdf8;
+  --bs-card-border-color: var(--veva-beige-2);
+  --bs-card-cap-bg: var(--veva-beige-2);
+  --bs-card-border-radius: var(--veva-radius);
+  box-shadow: var(--veva-shadow);
+}
+.card-beige {
+  --bs-card-bg: var(--veva-beige-2);
+}
+
+/* Product card with hover lift + image zoom */
+.product-card {
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--veva-shadow-lg);
+}
+.product-card .product-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--veva-beige-2);
+}
+.product-card .product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-img-wrap img {
+  transform: scale(1.07);
+}
+.product-card .card-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.product-card .stretched-link:focus-visible {
+  outline: none;
+}
+.price {
+  font-weight: 600;
+  color: var(--veva-brown-2);
+}
+
+/* Category tiles on the home page */
+.category-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.75rem 1rem;
+  border-radius: var(--veva-radius);
+  background: var(--veva-beige-2);
+  color: var(--veva-brown);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  height: 100%;
+}
+.category-tile i {
+  font-size: 2rem;
+  color: var(--veva-brown-2);
+  transition: color 0.25s ease;
+}
+.category-tile:hover {
+  background: var(--veva-brown);
+  color: var(--veva-beige);
+  transform: translateY(-4px);
+  box-shadow: var(--veva-shadow-lg);
+}
+.category-tile:hover i { color: var(--veva-tan); }
+
+/* ---------- 7. Image placeholder (shown when an image fails to load) ---------- */
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background:
+    repeating-linear-gradient(45deg, rgba(43, 29, 20, 0.04) 0 10px, transparent 10px 20px),
+    linear-gradient(135deg, var(--veva-beige-2), #d9c7a5);
+  color: var(--veva-brown-2);
+}
+.img-placeholder i { font-size: 2.5rem; opacity: 0.7; }
+.img-placeholder span {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.img-placeholder.small i { font-size: 1.2rem; }
+.img-placeholder.small { min-height: 0; }
+
+/* ---------- 8. Hero ---------- */
+.hero {
+  position: relative;
+  color: var(--veva-beige);
+  background:
+    linear-gradient(100deg, rgba(43, 29, 20, 0.95) 0%, rgba(43, 29, 20, 0.8) 45%, rgba(62, 39, 35, 0.35) 100%),
+    url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?auto=format&fit=crop&w=1800&q=80') center / cover no-repeat,
+    var(--veva-brown);
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+}
+.hero h1 {
+  color: var(--veva-beige);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.1;
+}
+.hero .lead { color: var(--veva-beige-2); max-width: 520px; }
+.hero .eyebrow {
+  color: var(--veva-tan);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.feature-strip { background: var(--veva-brown-2); color: var(--veva-beige-2); }
+.feature-strip i { color: var(--veva-tan); font-size: 1.5rem; }
+
+.promo-banner {
+  background: linear-gradient(120deg, var(--veva-brown) 0%, var(--veva-brown-2) 100%);
+  color: var(--veva-beige);
+  border-radius: var(--veva-radius);
+}
+.promo-banner h2 { color: var(--veva-tan); }
+
+/* ---------- 9. Forms ---------- */
+.form-control,
+.form-select {
+  background-color: #fffdf8;
+  border-color: #d9cbb0;
+  color: var(--veva-brown);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--veva-tan);
+  box-shadow: 0 0 0 0.2rem rgba(200, 169, 126, 0.35);
+  background-color: #fff;
+}
+.form-label { font-weight: 500; }
+.form-check-input:checked {
+  background-color: var(--veva-brown);
+  border-color: var(--veva-brown);
+}
+.input-group-text {
+  background: var(--veva-beige-2);
+  border-color: #d9cbb0;
+  color: var(--veva-brown-2);
+}
+
+.auth-card {
+  max-width: 440px;
+  margin: 0 auto;
+}
+.auth-card .card-header {
+  background: var(--veva-brown);
+  color: var(--veva-tan);
+  text-align: center;
+  padding: 1.25rem;
+}
+.auth-card .card-header h1 { color: var(--veva-tan); font-size: 1.6rem; margin: 0; }
+
+/* ---------- 10. Tables ---------- */
+.table {
+  --bs-table-bg: #fffdf8;
+  --bs-table-color: var(--veva-brown);
+  --bs-table-border-color: var(--veva-beige-2);
+  --bs-table-striped-bg: #f8f3ea;
+  --bs-table-hover-bg: #f1e8d8;
+  vertical-align: middle;
+}
+.table thead th {
+  background: var(--veva-brown);
+  color: var(--veva-beige);
+  font-weight: 500;
+  border-color: var(--veva-brown);
+  white-space: nowrap;
+}
+.table-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.table-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 11. Badges (order status) ---------- */
+.badge { font-weight: 500; letter-spacing: 0.02em; }
+.badge-status { text-transform: capitalize; }
+.badge-pending { background: var(--veva-tan); color: var(--veva-brown); }
+.badge-processing { background: #8a6d4b; color: #fff; }
+.badge-shipped { background: var(--veva-brown-2); color: var(--veva-beige); }
+.badge-delivered { background: var(--bs-success); color: #fff; }
+.badge-cancelled { background: var(--bs-danger); color: #fff; }
+
+/* ---------- 12. Alerts, toasts, pagination, nav tabs, modals ---------- */
+.alert-danger {
+  --bs-alert-bg: #f4dfd8;
+  --bs-alert-border-color: #e3b9ad;
+  --bs-alert-color: #7a2e20;
+}
+.alert-success {
+  --bs-alert-bg: #e3ead9;
+  --bs-alert-border-color: #c6d4b5;
+  --bs-alert-color: #3d5530;
+}
+.alert-info,
+.alert-warning {
+  --bs-alert-bg: var(--veva-beige-2);
+  --bs-alert-border-color: #d9c7a5;
+  --bs-alert-color: var(--veva-brown);
+}
+
+.toast-container { z-index: 2000; }
+.toast {
+  --bs-toast-bg: #fffdf8;
+  --bs-toast-border-color: var(--veva-beige-2);
+  box-shadow: var(--veva-shadow-lg);
+  animation: toast-in 0.25s ease;
+}
+.toast .toast-icon-success { color: var(--bs-success); }
+.toast .toast-icon-error { color: var(--bs-danger); }
+.toast .toast-icon-info { color: var(--veva-tan-dark); }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pagination {
+  --bs-pagination-color: var(--veva-brown);
+  --bs-pagination-bg: #fffdf8;
+  --bs-pagination-border-color: var(--veva-beige-2);
+  --bs-pagination-hover-color: var(--veva-brown);
+  --bs-pagination-hover-bg: var(--veva-beige-2);
+  --bs-pagination-hover-border-color: var(--veva-beige-2);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(200, 169, 126, 0.35);
+  --bs-pagination-active-bg: var(--veva-brown);
+  --bs-pagination-active-border-color: var(--veva-brown);
+  --bs-pagination-active-color: var(--veva-tan);
+  --bs-pagination-disabled-bg: var(--veva-beige);
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--veva-brown);
+  --bs-nav-pills-link-active-color: var(--veva-tan);
+  --bs-nav-link-color: var(--veva-brown);
+  --bs-nav-link-hover-color: var(--veva-tan-dark);
+}
+.nav-tabs {
+  --bs-nav-tabs-link-active-bg: #fffdf8;
+  --bs-nav-tabs-link-active-color: var(--veva-brown);
+  --bs-nav-tabs-link-active-border-color: var(--veva-beige-2) var(--veva-beige-2) #fffdf8;
+  --bs-nav-link-color: var(--veva-muted);
+  --bs-nav-link-hover-color: var(--veva-brown);
+}
+
+.modal-backdrop-veva {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 29, 20, 0.55);
+  z-index: 1050;
+}
+.modal { z-index: 1055; }
+.modal-content {
+  --bs-modal-bg: #fffdf8;
+  border: none;
+  box-shadow: var(--veva-shadow-lg);
+}
+.modal-header {
+  background: var(--veva-brown);
+  color: var(--veva-tan);
+}
+.modal-header .modal-title { color: var(--veva-tan); }
+.modal-header .btn-close { filter: invert(1) sepia(1) saturate(2); }
+
+.spinner-border.text-veva { color: var(--veva-brown-2); }
+
+/* ---------- 13. Admin & dashboard ---------- */
+.stat-card {
+  border: none;
+  background: #fffdf8;
+  border-left: 4px solid var(--veva-tan);
+  transition: transform 0.2s ease;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card .stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--veva-brown);
+  color: var(--veva-tan);
+  font-size: 1.3rem;
+}
+.stat-card .stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.admin-sidebar .nav-link {
+  border-radius: var(--veva-radius);
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.25rem;
+}
+.admin-sidebar .nav-link i { width: 1.4rem; display: inline-block; }
+
+/* Simple CSS bar chart */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  height: 200px;
+  padding-top: 1.5rem;
+}
+.bar-chart .bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+.bar-chart .bar {
+  width: 100%;
+  max-width: 56px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--veva-tan) 0%, var(--veva-brown-2) 100%);
+  transition: height 0.6s ease, filter 0.2s ease;
+  min-height: 3px;
+}
+.bar-chart .bar:hover { filter: brightness(1.12); }
+.bar-chart .bar-value { font-size: 0.75rem; font-weight: 600; margin-bottom: 0.25rem; }
+.bar-chart .bar-label {
+  font-size: 0.75rem;
+  margin-top: 0.4rem;
+  color: var(--veva-muted);
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ---------- 14. Empty states, footer, misc ---------- */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--veva-beige-2);
+  border-radius: var(--veva-radius);
+}
+.empty-state i {
+  font-size: 3rem;
+  color: var(--veva-brown-2);
+  opacity: 0.6;
+}
+
+.footer-veva {
+  background: var(--veva-brown);
+  color: var(--veva-beige-2);
+  margin-top: auto;
+}
+.footer-veva h5,
+.footer-veva .brand { color: var(--veva-tan); }
+.footer-veva a {
+  color: var(--veva-beige-2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-veva a:hover { color: var(--veva-tan); }
+.footer-veva .social a {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 220, 196, 0.3);
+  margin-right: 0.4rem;
+}
+.footer-veva .social a:hover { border-color: var(--veva-tan); }
+.footer-veva hr { border-color: rgba(232, 220, 196, 0.2); }
+
+.breadcrumb {
+  --bs-breadcrumb-divider-color: var(--veva-muted);
+  --bs-breadcrumb-item-active-color: var(--veva-muted);
+}
+.breadcrumb a { text-decoration: none; }
+
+.product-detail-img {
+  border-radius: var(--veva-radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--veva-beige-2);
+  box-shadow: var(--veva-shadow);
+}
+.product-detail-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.qty-input { max-width: 140px; }
+.qty-input input { text-align: center; }
+
+.page-fade { animation: page-fade 0.35s ease; }
+@keyframes page-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 15. Responsive tweaks ---------- */
+@media (max-width: 767.98px) {
+  .hero { min-height: 62vh; text-align: center; }
+  .hero .lead { margin-left: auto; margin-right: auto; }
+  .bar-chart { gap: 0.4rem; }
+  .stat-card .stat-value { font-size: 1.4rem; }
+}
+@media (max-width: 575.98px) {
+  .product-card .card-body { padding: 0.75rem; }
+  .product-card .card-title { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
