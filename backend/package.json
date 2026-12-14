@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "test:smoke": "node scripts/smokeTest.js"
   },
   "engines": {
     "node": ">=18"
