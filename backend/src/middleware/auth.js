@@ -1,0 +1,62 @@
+/**
+ * Authentication and role-based access control (RBAC) middleware.
+ *
+ *   router.get('/me', authenticate, handler)                     -> any logged-in user
+ *   router.post('/', authenticate, authorize('admin'), handler)  -> admins only
+ */
+import jwt from 'jsonwebtoken';
+import config from '../config/env.js';
+import { query } from '../db/pool.js';
+import ApiError from '../utils/ApiError.js';
+
+/** Create a signed JWT for a user. Only the id and role go in the token. */
+export const signToken = (user) =>
+  jwt.sign({ id: user.id, role: user.role }, config.jwt.secret, {
+    expiresIn: config.jwt.expiresIn,
+  });
+
+/**
+ * Verify the "Authorization: Bearer <token>" header.
+ * The user is loaded from the database, so a deleted user or a changed role
+ * takes effect immediately even if the old token has not expired yet.
+ */
+export const authenticate = async (req, res, next) => {
+  const header = req.headers.authorization || '';
+  const [scheme, token] = header.split(' ');
+
+  if (scheme !== 'Bearer' || !token) {
+    return next(ApiError.unauthorized('Authentication required. Please log in.'));
+  }
+
+  let payload;
+  try {
+    payload = jwt.verify(token, config.jwt.secret);
+  } catch {
+    return next(ApiError.unauthorized('Your session is invalid or has expired. Please log in again.'));
+  }
+
+  try {
+    const { rows } = await query(
+      'SELECT id, name, email, phone, role, created_at FROM users WHERE id = $1',
+      [payload.id]
+    );
+    if (rows.length === 0) {
+      return next(ApiError.unauthorized('This account no longer exists.'));
+    }
+    req.user = rows[0];
+    return next();
+  } catch (err) {
+    return next(err);
+  }
+};
+
+/** Allow the request only if the logged-in user has one of the given roles. */
+export const authorize =
+  (...allowedRoles) =>
+  (req, res, next) => {
+    if (!req.user) return next(ApiError.unauthorized());
+    if (!allowedRoles.includes(req.user.role)) {
+      return next(ApiError.forbidden('Access denied: this action requires admin privileges.'));
+    }
+    return next();
+  };
