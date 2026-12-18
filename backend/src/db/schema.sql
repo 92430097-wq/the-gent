@@ -1,5 +1,5 @@
 -- =============================================================
---  Veva Styles - PostgreSQL schema
+--  The_Gent - PostgreSQL schema
 --  Safe to run many times: every statement uses IF NOT EXISTS.
 --  Executed automatically by src/db/init.js when the server starts.
 -- =============================================================

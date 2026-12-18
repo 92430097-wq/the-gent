@@ -46,7 +46,7 @@ export default function Navbar() {
       <div className="container">
         <Link className="navbar-brand" to="/">
           <i className="bi bi-gem me-2" />
-          Veva Styles
+          The_Gent
         </Link>
 
         <div className="d-flex align-items-center gap-2 order-lg-last">

@@ -62,7 +62,7 @@ try {
   const info = await transporter.sendMail({
     from,
     to: user,
-    subject: 'Veva Styles SMTP test',
+    subject: 'The_Gent SMTP test',
     text: 'If you can read this, e-mail notifications are working.',
   });
   console.log(`   OK: sent. Message id: ${info.messageId}`);
